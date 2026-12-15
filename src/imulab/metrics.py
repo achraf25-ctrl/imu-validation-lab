@@ -26,6 +26,12 @@ def replay_accuracy(target: Trajectory, actual: Trajectory) -> dict:
 
 def imu_error(imu: IMUData, truth_pose: Trajectory, trim_s: float = 0.5) -> dict:
     """RMS error of IMU signals vs the tracker-derived truth (both must be in the tool frame)."""
+    if not np.isfinite(trim_s) or trim_s < 0:
+        raise ValueError("trim_s must be finite and nonnegative")
+    if len(imu.t) != len(truth_pose) or not np.allclose(imu.t, truth_pose.t, rtol=0, atol=1e-8):
+        raise ValueError("IMU and reference timestamps must match")
+    if len(imu.t) - 2 * int(trim_s / imu.dt) < 2:
+        raise ValueError("trim_s leaves fewer than two samples")
     ref = ideal_imu_signals(truth_pose)
     k = int(trim_s / imu.dt)
     sl = slice(k, len(imu.t) - k)

@@ -41,3 +41,16 @@ def test_brush_similarity_self_is_one_and_brushes_differ(arm):
     cos = np.array(res["spectral_cosine"])
     assert np.allclose(np.diag(cos), 1.0, atol=1e-6) and cos[0, 1] < 0.99
     assert res["features"]["scrub"]["accel_dyn_rms"] != res["features"]["circular"]["accel_dyn_rms"]
+
+
+def test_invalid_trim_and_alignment(truth):
+    import pytest
+
+    imu = simulate_imu(truth, IMUConfig())
+    for trim in (-1, np.nan, 10000):
+        with pytest.raises(ValueError, match="trim_s"):
+            metrics.imu_error(imu, truth, trim)
+    from dataclasses import replace
+    shifted = replace(imu, t=imu.t + 0.1)
+    with pytest.raises(ValueError, match="timestamps"):
+        metrics.imu_error(shifted, truth)

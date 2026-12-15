@@ -1,10 +1,14 @@
-# imulab — Virtual IMU Validation Lab
+# Virtual IMU validation lab
 
-**A simulated version of the "replay a motion, compare an IMU against motion capture" workflow.**
-A 6-DOF robot arm replays brushing-like trajectories while a *virtual IMU* (with injectable faults) and a *ground-truth tracker* measure it. The software then checks how well the IMU matches the true motion, estimates what is wrong with it, fixes it, and raises diagnostic flags.
+A simulated six-axis arm replays a brushing motion. The simulator provides reference poses and a virtual IMU so that orientation estimates can be compared with known motion.
 
-No hardware needed. One command to run everything.
+![Circular replay and sensor estimates](docs/healthy.png)
 
+## Reproduce this run
+
+With Python 3.11 and the project installed, run `python -m imulab run --scenario healthy --out runs`. On the default circular trajectory with seed 0, the EKF orientation RMSE was **2.78 degrees** for the raw signals and **2.15 degrees** after calibration. This is one kinematic simulation. It does not establish accuracy on a physical sensor.
+
+The [metrics code](src/imulab/metrics.py) checks that the IMU and reference use the same sample times. If trimming would leave fewer than two samples, it raises an error before computing the statistics.
 
 ## Why this exists
 
@@ -31,8 +35,8 @@ trajectory → IK + limit check → replay → truth pose ─┬─ virtual IMU 
 ## Quick start
 
 ```bash
-git clone https://github.com/achraf25-ctrl/imulab.git
-cd imulab
+git clone https://github.com/achraf25-ctrl/imu-validation-lab.git
+cd imu-validation-lab
 pip install -e ".[dev]"          # add ,pybullet for the physics backend
 make all                         # runs all scenarios, then opens the dashboard
 ```
