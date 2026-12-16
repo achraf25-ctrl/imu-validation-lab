@@ -1,0 +1,41 @@
+{
+  "injected_dps": [
+    0.4,
+    -0.25,
+    0.6
+  ],
+  "estimate_dps": [
+    0.39171836850181935,
+    -0.24086008551726615,
+    0.6047942161807425
+  ],
+  "white_noise_sample_dps": [
+    0.11933661768569374,
+    0.12016493886812352,
+    0.11841464300544792
+  ],
+  "integration_raw": {
+    "total_rmse_deg": 8.40139811930834,
+    "heading_drift_deg": 11.564944766049706
+  },
+  "integration_calibrated": {
+    "total_rmse_deg": 0.39783357552661236,
+    "heading_drift_deg": 0.17620619262757348
+  },
+  "complementary_raw": {
+    "total_rmse_deg": 6.80631105116795,
+    "heading_drift_deg": 11.652333185924757
+  },
+  "complementary_calibrated": {
+    "total_rmse_deg": 1.0402711301291365,
+    "heading_drift_deg": 0.4144980322271546
+  },
+  "ekf_raw": {
+    "total_rmse_deg": 7.84479839421733,
+    "heading_drift_deg": 14.129484094189825
+  },
+  "ekf_calibrated": {
+    "total_rmse_deg": 1.253557976986301,
+    "heading_drift_deg": 2.380273979500127
+  }
+}

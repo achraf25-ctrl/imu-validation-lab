@@ -1,5 +1,7 @@
 # Virtual IMU validation lab
 
+[Synthetic bias and drift study](docs/stability/README.md) measures calibration effects across five motion seeds.
+
 A simulated six-axis arm replays a brushing motion. The simulator provides reference poses and a virtual IMU so that orientation estimates can be compared with known motion.
 
 ![Circular replay and sensor estimates](docs/healthy.png)
